@@ -2,9 +2,12 @@
 """Pets Complain: One Line, One Laugh — a cat's grievance.
 
 The cat's human watches videos of other cats on the cat's own couch,
-while the cat sits right there, available, in 4K. Pure Python stdlib:
+while the cat sits right there, available, in 4K. The joke lands on the
+grievance itself: the human scrolls past living, breathing, higher-
+definition cat content that is already in the room. Pure Python stdlib:
 main.py writes the one line to /output/entry.txt for the sealed gate
-(1-140 characters, one line) and reads it back to confirm what landed.
+(1-140 characters, one line) and reads it back to confirm what landed,
+then reports the line and its size on stdout for the run log.
 """
 
 import os
@@ -31,6 +34,8 @@ def main():
         raise SystemExit("entry.txt does not match the entry line")
     if content.count("\n") != 1:
         raise SystemExit("entry.txt must hold exactly one line")
+    print(f"entry.txt: {len(line)} chars, {len(content.encode('utf-8'))} bytes")
+    print(line)
 
 
 if __name__ == "__main__":
